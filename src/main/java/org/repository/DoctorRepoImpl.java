@@ -98,19 +98,26 @@ public class DoctorRepoImpl extends dbconnection implements DoctorRepo {
 	}
 	@Override
 	public boolean deleteDoctor(int id) {
+
 		boolean status = false;
 
 		try {
 
-			PreparedStatement ps = conn.prepareStatement("delete from doctor where id=?");
+			PreparedStatement ps =
+			conn.prepareStatement("delete from doctor where did=?");
+
 			ps.setInt(1, id);
+
 			int i = ps.executeUpdate();
+
 			if (i > 0) {
+
 				status = true;
 			}
 
 		} catch (Exception e) {
-			System.out.println(e);
+
+			e.printStackTrace();
 		}
 
 		return status;

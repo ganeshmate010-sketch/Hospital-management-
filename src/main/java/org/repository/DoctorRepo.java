@@ -9,6 +9,7 @@
 	    public List<DoctorModel> getAllDoctors();
 	    
 	    boolean updateDoctor(DoctorModel d);
-	    boolean deleteDoctor(int id);
+	    boolean deleteDoctor(int did);
+	    
 	    
 	}

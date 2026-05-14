@@ -14,4 +14,11 @@ public interface patientRepo {
 	
 	public List<PatientModel>getAllPatient();
 	
+	
+	  PatientModel getPatientById(int pid);
+	  //=====Update Patient Profile===//
+	    PatientModel getPatientById1(int id);
+
+	    void updatePatient(PatientModel p);
+	
 }

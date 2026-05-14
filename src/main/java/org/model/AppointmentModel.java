@@ -7,14 +7,13 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 public class AppointmentModel {
-    private int id;
-    private int patientId;
-    private int doctorId;
-    private String patientName;
-    private String doctorName;
-    private String date;
-    private String time;
-    private String status;
+	private int aid;
+	private int pid;
+	private int did;
+	private String adate;
+	private String slotTime;
+	private String symptoms;
+	private String status;
 
 
 }

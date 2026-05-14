@@ -16,6 +16,40 @@ public class AppointmentServiceImpl extends dbconnection implements AppointmentS
 	public List<AppointmentModel> getAllAppointments() {
 	    return repo.getAllAppointments();
 	}
+	
+	@Override
+	public boolean saveAppointment(AppointmentModel a) {
+		return repo.saveAppointment(a);	
+		}
+	@Override
+	public List<AppointmentModel> getAppointmentsByPatient(int pid) {
+		return repo.getAppointmentsByPatient(pid);
+	}
 
+	@Override
+	public void bookAppointment(AppointmentModel a) {
+		  repo.saveAppointment(a);
+		
+	}
+
+	@Override
+	public List<AppointmentModel> getPatientAppointments(int pid) {
+		  return repo.getAppointmentsByPatientId(pid);
+	}
+
+	@Override
+	public List<AppointmentModel> getAppointmentsByDoctorId(int did) {
+        return repo.getAppointmentsByDoctorId(did);
+    
+	}
+
+	
+
+	@Override
+	public void updateStatus(int aid, String status) {
+
+        repo.updateStatus(aid, status);
+		
+	}
 	
 }

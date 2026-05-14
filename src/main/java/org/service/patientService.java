@@ -11,6 +11,17 @@ public interface patientService {
 			String mobile,
 			String password);
 	List<PatientModel>getAllpatient();
+
+	PatientModel getPatientById(int pid);
+	
+//===========UpdatePatientsProfile=========//
+	
+	
+	
+	
+    PatientModel getPatientById1(int id);
+
+    void updatePatient(PatientModel p);
 	
 	
 

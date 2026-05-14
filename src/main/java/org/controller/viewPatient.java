@@ -35,7 +35,7 @@ public class viewPatient extends HttpServlet {
 
         out.println("<div class='container mt-4'>");
 
-        out.println("<h2 class='text-center text-primary mb-4'>Doctor List</h2>");
+        out.println("<h2 class='text-center text-primary mb-4'>Patient List</h2>");
 
         out.println("<table class='table table-bordered table-striped table-hover text-center'>");
 
@@ -48,7 +48,7 @@ public class viewPatient extends HttpServlet {
         out.println("<th>Mobile</th>");
         out.println("<th>Disease</th>");
 //        out.println("<th>password</th>");
-        out.println("<th>role</th>");
+//        out.println("<th>role</th>");
         out.println("</tr>");
         out.println("</thead>");
 
@@ -65,7 +65,8 @@ public class viewPatient extends HttpServlet {
             out.println("<td>" + d.getMobile() + "</td>");
             out.println("<td>" + d.getDisease() + "</td>");
 //            out.println("<td>" + d.getPassword() + "</td>");
-            out.println("<td>" + d.getRole() + "</td>");
+//            out.println("<td>" + d.getRole() + "</td>");
+            
             out.println("</tr>");
         }
 

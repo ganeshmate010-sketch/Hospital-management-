@@ -35,4 +35,9 @@ public class DoctorServiceImpl implements DoctorService {
 		return doctorrepo.deleteDoctor(id);
 	}
 
+	@Override
+	public List<DoctorModel> getAllDoctors() {
+		  return doctorrepo.getAllDoctors();
+	}
+
 }

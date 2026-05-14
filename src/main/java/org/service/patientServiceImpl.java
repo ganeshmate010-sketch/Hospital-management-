@@ -29,4 +29,22 @@ public class patientServiceImpl implements patientService {
 		return pd.getAllPatient();
 	}
 
+	@Override
+	public PatientModel getPatientById(int pid) {
+		
+		return pd.getPatientById(pid);
+	}
+
+	@Override
+	public PatientModel getPatientById1(int id) {
+		 return pd.getPatientById(id);
+		
+	}
+
+	@Override
+	public void updatePatient(PatientModel p) {
+		 pd.updatePatient(p);
+		
+	}
+
 }

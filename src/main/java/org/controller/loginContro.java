@@ -1,11 +1,12 @@
 package org.controller;
 
 import jakarta.servlet.ServletException;
-
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
+
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
@@ -35,37 +36,42 @@ public class loginContro extends HttpServlet {
 
 		PatientModel p = ps.loginPatient(mobile, password);
 
-//		System.out.println("p==="+p);
-
 		if (p != null) {
 
-			HttpSession session = request.getSession();
+		    HttpSession session = request.getSession();
 
-			session.setAttribute("user", p);
+		    session.setAttribute("role", p.getRole());
 
-			session.setAttribute("mobile", mobile);
+		    // ADMIN / DOCTOR
+		    if (p.getRole().equals("admin")) {
 
-			if (p.getRole().equals("admin")) {
+		        session.setAttribute("did", p.getId());
 
-				response.sendRedirect("AdminDashboard.html");
-			} else {
+		        response.sendRedirect("AdminDashboard.html");
+		    }
 
-				response.sendRedirect("PatientDashboard.html");
-			}
-		} else {
+		    // PATIENT
+		    else {
 
-			response.getWriter().println("Invalid Mobile or Password");
+		        session.setAttribute("pid", p.getId());
+
+		        response.sendRedirect("patientDashboard");
+		    }
 		}
-		
+
+		else {
+
+			response.getWriter().println("<h1>Invalid Mobile or Password</h1>");
+		}
 	}
-	 @Override
-	    protected void doGet(
-	    HttpServletRequest request,
 
-	    HttpServletResponse response)
+	@Override
+	protected void doGet(HttpServletRequest request,
 
-	    throws ServletException, IOException {
+			HttpServletResponse response)
 
-	        doPost(request, response);
-	    }
+			throws ServletException, IOException {
+
+		doPost(request, response);
+	}
 }
